@@ -17,8 +17,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Generate Project Structure
         run: |
@@ -81,7 +81,7 @@ jobs:
           printf '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.%s.%s/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />\n    <application android:label="LG Gamepad" android:theme="@style/Theme.AppCompat.NoActionBar">\n        <activity android:name=".MainActivity" android:exported="true">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN" />\n                <category android:name="android.intent.category.LAUNCHER" />\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>\n' android com > app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
-        run: gradle assembleDebug
+        run: gradle wrapper --gradle-version 8.5 && ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
